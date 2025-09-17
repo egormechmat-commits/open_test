@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neo Snake — Новационная змейка</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="background"></div>
+    <main class="game-shell">
+      <header class="game-header">
+        <h1>Neo Snake</h1>
+        <p>Современная змейка с неоновой эстетикой, динамичным ритмом и рекордами.</p>
+      </header>
+
+      <section class="hud">
+        <div class="score-card">
+          <span class="label">Счёт</span>
+          <span id="score" class="value">0</span>
+        </div>
+        <div class="score-card">
+          <span class="label">Лучший</span>
+          <span id="best" class="value">0</span>
+        </div>
+        <div class="score-card">
+          <span class="label">Скорость</span>
+          <span id="speed" class="value">1.0x</span>
+        </div>
+        <button id="pauseBtn" class="ghost-btn" aria-label="Пауза">Пауза</button>
+      </section>
+
+      <canvas
+        id="game"
+        width="480"
+        height="480"
+        role="img"
+        aria-label="Игровое поле змейки"
+        tabindex="0"
+      ></canvas>
+
+      <section class="controls">
+        <button class="control-btn" data-dir="ArrowUp" aria-label="Вверх">▲</button>
+        <div class="horizontal">
+          <button class="control-btn" data-dir="ArrowLeft" aria-label="Влево">◀</button>
+          <button class="control-btn" data-dir="ArrowDown" aria-label="Вниз">▼</button>
+          <button class="control-btn" data-dir="ArrowRight" aria-label="Вправо">▶</button>
+        </div>
+      </section>
+
+      <footer class="game-footer">
+        <p>
+          Управление: стрелки или WASD, на мобильных — касания по кнопкам.
+          Подбирайте импульсные сферы, ускоряйтесь и ставьте новые рекорды!
+        </p>
+      </footer>
+    </main>
+
+    <div id="overlay" class="overlay" hidden>
+      <div class="overlay-panel">
+        <h2 id="overlayTitle">Пауза</h2>
+        <p id="overlaySubtitle"></p>
+        <button id="resumeBtn" class="primary-btn">Продолжить</button>
+        <button id="restartBtn" class="ghost-btn">Заново</button>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
